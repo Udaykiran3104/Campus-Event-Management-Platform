@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Events - Student App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .success {
+            color: #27ae60;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .dashboard {
+            display: none;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-card p {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .event-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .event-type {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .register-btn {
+            background: #27ae60;
+            margin-top: 0.5rem;
+        }
+        
+        .registered {
+            background: #f39c12;
+        }
+        
+        .logout-btn {
+            background: #e74c3c;
+            margin-top: 1rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 0.75rem;
+            text-align: center;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .nav-tab.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 Campus Events</h1>
+            <p>Student Portal</p>
+        </div>
+        
+        <!-- Login Form -->
+        <div class="card" id="loginForm">
+            <h2 style="text-align: center; margin-bottom: 1rem; color: #333;">Login</h2>
+            
+            <form id="loginFormElement">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required value="student1@iitd.ac.in">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required value="student123">
+                </div>
+                
+                <button type="submit" class="btn" id="loginBtn">Login</button>
+                
+                <div id="errorMessage" class="error" style="display: none;"></div>
+            </form>
+        </div>
+        
+        <!-- Dashboard -->
+        <div class="dashboard" id="dashboard">
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalRegistrations">0</h3>
+                    <p>Registered</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalAttendance">0</h3>
+                    <p>Attended</p>
+                </div>
+            </div>
+            
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('events')">Events</button>
+                <button class="nav-tab" onclick="showTab('my-events')">My Events</button>
+            </div>
+            
+            <div id="events-tab" class="tab-content active">
+                <h2 style="color: white; margin-bottom: 1rem;">📅 Available Events</h2>
+                <div id="eventsList">
+                    <!-- Events will be loaded here -->
+                </div>
+            </div>
+            
+            <div id="my-events-tab" class="tab-content">
+                <h2 style="color: white; margin-bottom: 1rem;">🎫 My Events</h2>
+                <div id="myEventsList">
+                    <!-- My events will be loaded here -->
+                </div>
+            </div>
+            
+            <button class="btn logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001';
+        let currentUser = null;
+        let myEvents = [];
+        
+        // Login form handler
+        document.getElementById('loginFormElement').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+            errorMessage.style.display = 'none';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/student/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    currentUser = data.user;
+                    localStorage.setItem('studentToken', data.token);
+                    showDashboard();
+                    loadDashboardData();
+                } else {
+                    errorMessage.textContent = data.error || 'Login failed';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                errorMessage.textContent = 'Connection error. Make sure the backend is running.';
+                errorMessage.style.display = 'block';
+            }
+            
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Login';
+        });
+        
+        function showDashboard() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('studentToken');
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+        }
+        
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'my-events') {
+                loadMyEvents();
+            }
+        }
+        
+        async function loadDashboardData() {
+            try {
+                // Load events
+                const eventsResponse = await fetch(`${API_BASE}/api/student/events`);
+                const eventsData = await eventsResponse.json();
+                
+                if (eventsResponse.ok) {
+                    displayEvents(eventsData.events);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+        
+        function displayEvents(events) {
+            const eventsList = document.getElementById('eventsList');
+            eventsList.innerHTML = events.map(event => `
+                <div class="event-card">
+                    <div class="event-type">${event.eventType}</div>
+                    <h3>${event.title}</h3>
+                    <p><strong>Date:</strong> ${new Date(event.startDate).toLocaleDateString()}</p>
+                    <p><strong>Venue:</strong> ${event.venue}</p>
+                    <p><strong>Available Spots:</strong> ${event.availableSpots || 'Unlimited'}</p>
+                    <button class="btn register-btn" onclick="registerForEvent(${event.id})">
+                        ${event.isRegistered ? 'Registered ✓' : 'Register'}
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        async function registerForEvent(eventId) {
+            try {
+                const response = await fetch(`${API_BASE}/api/student/events/${eventId}/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('studentToken')}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    alert('Successfully registered for event!');
+                    loadDashboardData();
+                } else {
+                    alert(data.error || 'Registration failed');
+                }
+            } catch (error) {
+                alert('Connection error. Make sure the backend is running.');
+            }
+        }
+        
+        function loadMyEvents() {
+            const myEventsList = document.getElementById('myEventsList');
+            myEventsList.innerHTML = myEvents.map(event => `
+                <div class="event-card">
+                    <h3>${event.title}</h3>
+                    <p><strong>Date:</strong> ${new Date(event.startDate).toLocaleDateString()}</p>
+                    <p><strong>Status:</strong> ${event.status}</p>
+                </div>
+            `).join('');
+        }
+        
+        // Check if already logged in
+        if (localStorage.getItem('studentToken')) {
+            showDashboard();
+            loadDashboardData();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Events - Admin Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo h1 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .success {
+            color: #27ae60;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .dashboard {
+            display: none;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .dashboard h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card h3 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .events-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .events-section h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .event-card {
+            border: 1px solid #e1e5e9;
+            border-radius: 5px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .event-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="loginForm">
+        <div class="logo">
+            <h1>🎓 Campus Events</h1>
+            <p>Admin Portal</p>
+        </div>
+        
+        <form id="loginFormElement">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required value="admin@iitd.ac.in">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required value="admin123">
+            </div>
+            
+            <button type="submit" class="btn" id="loginBtn">Login</button>
+            
+            <div id="errorMessage" class="error" style="display: none;"></div>
+        </form>
+    </div>
+    
+    <div class="dashboard" id="dashboard">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+        <h1>📊 Admin Dashboard</h1>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalEvents">0</h3>
+                <p>Total Events</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalRegistrations">0</h3>
+                <p>Total Registrations</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalAttendance">0</h3>
+                <p>Total Attendance</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="attendanceRate">0%</h3>
+                <p>Attendance Rate</p>
+            </div>
+        </div>
+        
+        <div class="events-section">
+            <h2>📅 Recent Events</h2>
+            <div id="eventsList">
+                <!-- Events will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001';
+        let currentUser = null;
+        
+        // Login form handler
+        document.getElementById('loginFormElement').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+            errorMessage.style.display = 'none';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/admin/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    currentUser = data.user;
+                    localStorage.setItem('adminToken', data.token);
+                    showDashboard();
+                    loadDashboardData();
+                } else {
+                    errorMessage.textContent = data.error || 'Login failed';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                errorMessage.textContent = 'Connection error. Make sure the backend is running.';
+                errorMessage.style.display = 'block';
+            }
+            
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Login';
+        });
+        
+        function showDashboard() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('adminToken');
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+        }
+        
+        async function loadDashboardData() {
+            try {
+                // Load events
+                const eventsResponse = await fetch(`${API_BASE}/api/admin/events`);
+                const eventsData = await eventsResponse.json();
+                
+                if (eventsResponse.ok) {
+                    const events = eventsData.events;
+                    
+                    // Update stats
+                    document.getElementById('totalEvents').textContent = events.length;
+                    
+                    let totalRegistrations = 0;
+                    let totalAttendance = 0;
+                    
+                    events.forEach(event => {
+                        totalRegistrations += event._count.registrations;
+                        totalAttendance += event._count.attendance;
+                    });
+                    
+                    document.getElementById('totalRegistrations').textContent = totalRegistrations;
+                    document.getElementById('totalAttendance').textContent = totalAttendance;
+                    
+                    const attendanceRate = totalRegistrations > 0 ? 
+                        Math.round((totalAttendance / totalRegistrations) * 100) : 0;
+                    document.getElementById('attendanceRate').textContent = attendanceRate + '%';
+                    
+                    // Display events
+                    const eventsList = document.getElementById('eventsList');
+                    eventsList.innerHTML = events.map(event => `
+                        <div class="event-card">
+                            <h3>${event.title}</h3>
+                            <p><strong>Type:</strong> ${event.eventType}</p>
+                            <p><strong>Date:</strong> ${new Date(event.startDate).toLocaleDateString()}</p>
+                            <p><strong>Venue:</strong> ${event.venue}</p>
+                            <p><strong>Registrations:</strong> ${event._count.registrations}</p>
+                            <p><strong>Attendance:</strong> ${event._count.attendance}</p>
+                            <p><strong>Feedback:</strong> ${event._count.feedback}</p>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+        
+        // Check if already logged in
+        if (localStorage.getItem('adminToken')) {
+            showDashboard();
+            loadDashboardData();
+        }
+    </script>
+</body>
+</html>
